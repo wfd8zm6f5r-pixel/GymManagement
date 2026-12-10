@@ -72,6 +72,14 @@ public class Main {
                     "Updated class: " +
                             repository.findById(createdId).getName());
 
+            // Find workout classes by weekday
+            System.out.println("Workout classes on Monday:");
+
+            for (WorkoutClass workoutClass :
+            repository.findByWeekday("Monday")) {
+                System.out.println(workoutClass.getName());
+            }
+
             // Delete
             repository.delete(createdId);
 
