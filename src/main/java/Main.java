@@ -1,4 +1,9 @@
+import entity.Instructor;
+import entity.WorkoutClass;
 import jakarta.persistence.*;
+import repository.WorkoutClassRepository;
+
+import java.time.LocalTime;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -7,6 +12,7 @@ public class Main {
     public static void main(String[] args) {
 
         Map<String, Object> properties = new HashMap<>();
+
         properties.put("jakarta.persistence.jdbc.user",
                 System.getenv("DB_USER"));
 
@@ -14,11 +20,68 @@ public class Main {
                 System.getenv("DB_PASSWORD"));
 
         try (EntityManagerFactory emf =
-                Persistence.createEntityManagerFactory(
-                        "gymPU", properties);
-             EntityManager em = emf.createEntityManager()) {
-            System.out.println("Database connection successful");
-        }
+                     Persistence.createEntityManagerFactory(
+                             "gymPU", properties)) {
 
+            System.out.println("Database connection successful");
+
+            WorkoutClassRepository repository =
+                    new WorkoutClassRepository(emf);
+
+            System.out.println(
+                    "Total workout classes: " +
+                            repository.findAll().size());
+
+            // Read
+            WorkoutClass originalClass = repository.findById(1);
+
+            if (originalClass == null) {
+                System.out.println("Workout class not found");
+                return;
+            }
+
+            Instructor instructor = originalClass.getInstructor();
+
+            // Create
+            WorkoutClass newClass = new WorkoutClass(
+                    "Test Yoga",
+                    "Monday",
+                    LocalTime.of(10, 0),
+                    15,
+                    instructor
+            );
+
+            repository.create(newClass);
+
+            int createdId = newClass.getId();
+
+            System.out.println("Created class ID: " + createdId);
+
+            // Read
+            WorkoutClass existingClass =
+                    repository.findById(createdId);
+
+            System.out.println(
+                    "Found class: " + existingClass.getName());
+
+            // Update
+            existingClass.setName("Updated Yoga");
+            repository.update(existingClass);
+
+            System.out.println(
+                    "Updated class: " +
+                            repository.findById(createdId).getName());
+
+            // Delete
+            repository.delete(createdId);
+
+            System.out.println(
+                    "Deleted class: " +
+                            repository.findById(createdId));
+
+            System.out.println(
+                    "Total workout classes: " +
+                            repository.findAll().size());
+        }
     }
 }
