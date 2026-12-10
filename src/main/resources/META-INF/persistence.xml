@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <persistence xmlns="https://jakarta.ee/xml/ns/persistence"
-             version="3.1">
+             version="3.2">
 
     <persistence-unit name="gymPU"
                       transaction-type="RESOURCE_LOCAL">
@@ -28,6 +28,15 @@
 
             <property name="hibernate.format_sql"
                       value="true"/>
+
+            <property name="hibernate.connection.provider_class"
+                      value="org.hibernate.hikaricp.internal.HikariCPConnectionProvider"/>
+
+            <property name="hibernate.hikari.minimumIdle"
+                      value="2"/>
+
+            <property name="hibernate.hikari.maximumPoolSize"
+                      value="10"/>
         </properties>
 
     </persistence-unit>
