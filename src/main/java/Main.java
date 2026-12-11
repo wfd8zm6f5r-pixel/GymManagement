@@ -2,10 +2,10 @@ import entity.Instructor;
 import entity.WorkoutClass;
 import jakarta.persistence.*;
 import repository.WorkoutClassRepository;
-
 import java.time.LocalTime;
 import java.util.HashMap;
 import java.util.Map;
+import entity.Member;
 
 public class Main {
 
@@ -78,6 +78,19 @@ public class Main {
             for (WorkoutClass workoutClass :
             repository.findByWeekday("Monday")) {
                 System.out.println(workoutClass.getName());
+            }
+
+            // Read member bookings
+            try (EntityManager em = emf.createEntityManager()) {
+                Member member = em.find(Member.class, 1);
+
+                if (member != null) {
+                    System.out.println("Bookings for: " + member.getName());
+
+                    for (WorkoutClass workout : member.getWorkoutClasses()) {
+                        System.out.println(workout.getName());
+                    }
+                }
             }
 
             // Delete

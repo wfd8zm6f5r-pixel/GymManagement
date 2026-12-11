@@ -1,6 +1,8 @@
 package entity;
 import jakarta.persistence.*;
 import java.time.LocalTime;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "workout_class")
@@ -26,6 +28,9 @@ public class WorkoutClass {
     @ManyToOne(optional = false)
     @JoinColumn(name = "instructor_id", nullable = false)
     private Instructor instructor;
+
+    @ManyToMany(mappedBy = "workoutClasses")
+    private Set<Member> members = new HashSet<>();
 
     public WorkoutClass(
             String name,
@@ -87,5 +92,9 @@ public class WorkoutClass {
 
     public Integer getId() {
         return id;
+    }
+
+    public Set<Member> getMembers() {
+        return members;
     }
 }

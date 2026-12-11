@@ -12,6 +12,7 @@
 
         <class>entity.Instructor</class>
         <class>entity.WorkoutClass</class>
+        <class>entity.Member</class>
 
         <properties>
             <property name="jakarta.persistence.jdbc.driver"

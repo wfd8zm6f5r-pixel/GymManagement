@@ -41,3 +41,36 @@ values
 
 select * from workout_class;
 
+create table member (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE
+);
+
+create table booking (
+    member_id INT NOT NULL,
+    workout_class_id INT NOT NULL,
+    PRIMARY KEY (member_id, workout_class_id),
+    FOREIGN KEY (member_id) REFERENCES member(id),
+    FOREIGN KEY (workout_class_id) REFERENCES workout_class(id)
+);
+
+insert into member (name, email)
+values
+    ('Erik Larsson', 'erik@example.com'),
+    ('Sara Lindberg', 'sara@example.com'),
+    ('Adam Karlsson', 'adam@example.com');
+
+select * from member;
+
+insert into booking (member_id, workout_class_id)
+values
+    (1,1),
+    (1,2),
+    (2, 1),
+    (2, 3),
+    (3, 2),
+    (3, 4);
+
+select * from booking;
+

@@ -29,3 +29,12 @@ from instructor
 left join workout_class
 on instructor.id = workout_class.instructor_id
 where workout_class.id IS NULL;
+
+-- 8. Count bookings per workout class
+
+select workout_class.name,
+       COUNT(booking.member_id) AS booking_count
+from workout_class
+left join booking
+on workout_class.id = booking.workout_class_id
+group by workout_class.id, workout_class.name;
