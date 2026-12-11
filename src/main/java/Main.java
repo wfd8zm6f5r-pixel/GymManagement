@@ -80,6 +80,31 @@ public class Main {
                 System.out.println(workoutClass.getName());
             }
 
+            // Book a workout class
+            try (EntityManager em = emf.createEntityManager()) {
+                EntityTransaction transaction = em.getTransaction();
+
+                try {
+                    transaction.begin();
+
+                    Member member = em.find(Member.class, 1);
+                    WorkoutClass workoutClass = em.find(WorkoutClass.class, 3);
+
+                    if (member != null && workoutClass != null) {
+                        member.bookWorkoutClass(workoutClass);
+                        System.out.println("Booking successful");
+                    }
+
+                    transaction.commit();
+
+                } catch (RuntimeException e) {
+                    if (transaction.isActive()) {
+                        transaction.rollback();
+                    }
+                    throw e;
+                }
+            }
+
             // Read member bookings
             try (EntityManager em = emf.createEntityManager()) {
                 Member member = em.find(Member.class, 1);

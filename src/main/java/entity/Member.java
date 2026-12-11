@@ -3,8 +3,6 @@ package entity;
 import jakarta.persistence.*;
 import java.util.HashSet;
 import java.util.Set;
-import java.util.ArrayList;
-import java.util.List;
 
 @Entity
 @Table(name = "member")
@@ -58,6 +56,11 @@ public class Member {
 
     public Set<WorkoutClass> getWorkoutClasses() {
         return workoutClasses;
+    }
+
+    public void bookWorkoutClass(WorkoutClass workoutClass) {
+        workoutClasses.add(workoutClass);
+        workoutClass.getMembers().add(this);
     }
 
 
