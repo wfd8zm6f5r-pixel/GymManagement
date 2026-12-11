@@ -20,7 +20,7 @@ select instructor.name,
 from instructor
 left join workout_class
 on instructor.id = workout_class.instructor_id
-group by instructor_id, instructor.name;
+group by instructor.id, instructor.name;
 
 -- 3.4 Instructors without classes
 
